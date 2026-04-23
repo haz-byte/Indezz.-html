@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NEET Morphology PYQ Quiz</title>
+  <style>
+    body { font-family: Arial; background:#0d0d0d; color:white; padding:20px;}
+    .question { background:#1a1a1a; padding:15px; margin:15px 0; border-radius:10px;}
+    button { padding:10px; background:#00ffcc; border:none; cursor:pointer; margin-top:10px;}
+  </style>
+</head>
+
+<body>
+
+<h1>🌱 Morphology PYQs (NEET)</h1>
+<h3>⏱ Time: <span id="timer">120</span>s</h3>
+<h3>📊 Score: <span id="score">0</span></h3>
+
+<form id="quiz">
+
+<div class="question">
+<p>1. Zygomorphic flower?</p>
+<input type="radio" name="q1" value="a"> Pea<br>
+<input type="radio" name="q1" value="b"> Mustard<br>
+<input type="radio" name="q1" value="c"> Datura<br>
+</div>
+
+<div class="question">
+<p>2. Actinomorphic flower?</p>
+<input type="radio" name="q2" value="a"> Datura<br>
+<input type="radio" name="q2" value="b"> Pea<br>
+<input type="radio" name="q2" value="c"> Bean<br>
+</div>
+
+<div class="question">
+<p>3. Polyadelphous refers to?</p>
+<input type="radio" name="q3" value="a"> Androecium<br>
+<input type="radio" name="q3" value="b"> Gynoecium<br>
+<input type="radio" name="q3" value="c"> Corolla<br>
+</div>
+
+<div class="question">
+<p>4. Epipetalous stamens are found in?</p>
+<input type="radio" name="q4" value="a"> Brinjal<br>
+<input type="radio" name="q4" value="b"> Lily<br>
+<input type="radio" name="q4" value="c"> Mustard<br>
+</div>
+
+<div class="question">
+<p>5. Perigynous flower example?</p>
+<input type="radio" name="q5" value="a"> Rose<br>
+<input type="radio" name="q5" value="b"> Mustard<br>
+<input type="radio" name="q5" value="c"> China rose<br>
+</div>
+
+</form>
+
+<button onclick="submitQuiz()">Submit</button>
+
+<script>
+let answers = {q1:"a", q2:"a", q3:"a", q4:"a", q5:"a"};
+let time = 120;
+
+let timer = setInterval(()=>{
+  time--;
+  document.getElementById("timer").innerText = time;
+  if(time<=0){
+    clearInterval(timer);
+    submitQuiz();
+  }
+},1000);
+
+function submitQuiz(){
+  clearInterval(timer);
+  let score = 0;
+
+  for(let q in answers){
+    let opts = document.getElementsByName(q);
+    for(let i=0;i<opts.length;i++){
+      if(opts[i].checked && opts[i].value===answers[q]){
+        score++;
+      }
+    }
+  }
+
+  document.getElementById("score").innerText = score;
+  alert("Score: "+score+"/5");
+}
+</script>
+
+</body>
+</html>
